@@ -149,3 +149,10 @@ updates:
 - Token chỉ nên có đúng quyền cần dùng, xin ở cấp job.
 - Secret chỉ đi qua `env:` hoặc input của action; không in, không biến đổi rồi in.
 - PR từ fork không có secret và quyền ghi; `pull_request_target` thì có, nên đừng chạy code của PR trong đó.
+
+## Học tiếp
+
+Pipeline của bạn đã build, kiểm tra và đẩy image lên GHCR. Muốn làm image tốt hơn nữa thì học track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):
+
+- chương 2 "Image nhỏ và an toàn": multi-stage cho app front-end, chạy không phải root, quét lỗ hổng bằng Trivy;
+- chương 4 "Phát hành image": ghim digest, build một image cho cả máy Intel/AMD lẫn ARM.
