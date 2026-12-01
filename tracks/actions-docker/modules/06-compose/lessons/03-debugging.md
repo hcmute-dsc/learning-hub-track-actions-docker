@@ -25,7 +25,12 @@ Quy trình chung khi stack không chạy:
 
 Sửa cổng của Umami thành `"3000:3001"` rồi chạy lại:
 
-```bash
+```powershell os=windows
+docker compose up -d --wait
+curl.exe http://localhost:3000/api/heartbeat
+```
+
+```bash os=macos,linux
 docker compose up -d --wait
 curl http://localhost:3000/api/heartbeat
 ```

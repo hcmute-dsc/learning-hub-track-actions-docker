@@ -57,10 +57,10 @@ Sửa lại thành `run: ls -la`, commit, push: một lần chạy mới bắt �
 Muốn bắt lỗi YAML trên máy trước khi push thì dùng [actionlint](https://github.com/rhysd/actionlint). Khi đã cài Docker (chương 3), chạy được mà không cần cài thêm gì. Trong thư mục repo:
 
 ```bash
-docker run --rm -v "$(pwd):/repo" -w /repo rhysd/actionlint:1.7.12 -no-color
+docker run --rm -v "${PWD}:/repo" -w /repo rhysd/actionlint:1.7.12 -no-color
 ```
 
-Không in gì nghĩa là không thấy lỗi. Trên Windows, chạy lệnh Docker trong **PowerShell** và đổi `$(pwd)` thành `${PWD}`; Git Bash tự đổi các đường dẫn như `/repo` nên lệnh sẽ hỏng (xem tab **Cài đặt**).
+Không in gì nghĩa là không thấy lỗi. `${PWD}` là thư mục hiện tại, chạy được cả trong PowerShell lẫn bash. Trên Windows, đừng chạy lệnh này trong Git Bash: Git Bash tự đổi các đường dẫn như `/repo` nên lệnh sẽ hỏng (xem tab **Cài đặt**).
 
 ## Học thêm: secrets và lịch chạy
 
