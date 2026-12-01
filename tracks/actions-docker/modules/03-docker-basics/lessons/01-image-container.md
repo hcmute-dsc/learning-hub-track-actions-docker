@@ -60,7 +60,7 @@ docker run hello-world
 
 Thấy dòng `Hello from Docker!` là xong. Lệnh này vừa làm đủ cả vòng: tìm image `hello-world` trên máy, không có thì **pull** từ Docker Hub, tạo container, chạy, in lời chào, rồi container dừng.
 
-Máy yếu hoặc không cài được? Tab **Cài đặt** có cách dùng GitHub Codespaces hoặc Play with Docker trên trình duyệt.
+Máy yếu hoặc không cài được? Tab **Cài đặt** có cách dùng GitHub Codespaces trên trình duyệt.
 
 ## Tóm tắt
 
