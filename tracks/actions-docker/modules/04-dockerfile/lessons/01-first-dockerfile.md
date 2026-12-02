@@ -15,7 +15,7 @@ authors: [github:TienNHM]
 
 # Dockerfile đầu tiên cho portfolio
 
-Chương 3 chạy image người khác làm sẵn. Giờ bạn tự làm image chứa **portfolio của bạn**: lấy `nginx:1.30-alpine` làm nền rồi chép trang web vào.
+[Chương 3](../../03-docker-basics/lessons/01-image-container.md) chạy image người khác làm sẵn. Giờ bạn tự làm image chứa **portfolio của bạn**: lấy `nginx:1.30-alpine` làm nền rồi chép trang web vào.
 
 **Dockerfile** là file văn bản liệt kê từng bước tạo image. Docker đọc từ trên xuống.
 
@@ -44,7 +44,7 @@ Không cần `CMD`: image `nginx` đã có sẵn lệnh khởi động nginx, im
 
 ## Tạo .dockerignore
 
-`COPY .` chép **mọi thứ** trong thư mục, kể cả `.git` và file `.env` chứa mật khẩu (chương 6). Mọi thứ trong `/usr/share/nginx/html` đều được nginx phục vụ cho người xem, nên một file `.env` lọt vào image thì ai cũng tải được nó ở `http://<trang-của-bạn>/.env`.
+`COPY .` chép **mọi thứ** trong thư mục, kể cả `.git` và file `.env` chứa mật khẩu ([chương 6](../../06-compose/lessons/02-umami-postgres.md#1-mật-khẩu-vào-env)). Mọi thứ trong `/usr/share/nginx/html` đều được nginx phục vụ cho người xem, nên một file `.env` lọt vào image thì ai cũng tải được nó ở `http://<trang-của-bạn>/.env`.
 
 Tạo `.dockerignore` cạnh `Dockerfile`, cú pháp giống `.gitignore`:
 

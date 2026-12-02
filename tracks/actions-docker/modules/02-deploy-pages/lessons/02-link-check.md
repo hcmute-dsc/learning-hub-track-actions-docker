@@ -86,7 +86,7 @@ jobs:
 
 Những gì mới:
 
-- **`needs: check-links`**: job `build` chờ `check-links` xong và **chỉ chạy khi nó xanh**. Job `deploy` vẫn `needs: build` như bài trước, nên cả chuỗi là `check-links` → `build` → `deploy`. Không có `needs` thì các job chạy song song, link hỏng vẫn được deploy.
+- **`needs: check-links`**: job `build` chờ `check-links` xong và **chỉ chạy khi nó xanh**. Job `deploy` vẫn `needs: build` như [bài trước](01-pages-workflow.md), nên cả chuỗi là `check-links` → `build` → `deploy`. Không có `needs` thì các job chạy song song, link hỏng vẫn được deploy.
 - **`pull_request`** trong `on`: mở PR là có kiểm tra link, để bạn sửa trước khi merge.
 - **`if: github.event_name != 'pull_request'`** đặt ở job `build`: trên PR chỉ kiểm tra, không đóng gói, không deploy. Job `deploy` không cần `if` riêng: job nó `needs` bị bỏ qua thì nó cũng bị bỏ qua. Job bị bỏ qua hiện màu xám.
 - `'**/*.html'`: mọi file `.html` ở mọi thư mục. Giữ dấu nháy đơn để lychee tự tìm file.

@@ -30,7 +30,7 @@ Với địa chỉ thứ hai, trang nằm trong thư mục con `/portfolio/`. D�
 
 ## 2. Workflow
 
-Tạo `.github/workflows/pages.yml`. Bản này có hai job: `build` đóng gói trang, `deploy` đưa lên mạng. Bài sau thêm job kiểm tra link.
+Tạo `.github/workflows/pages.yml`. Bản này có hai job: `build` đóng gói trang, `deploy` đưa lên mạng. [Bài sau](02-link-check.md) thêm job kiểm tra link.
 
 ```yaml
 name: Deploy Pages
@@ -92,7 +92,7 @@ jobs:
 
 Portfolio để trong thư mục con, ví dụ `site/`? Đổi `path: site`.
 
-Với `path: .`, mọi file không bắt đầu bằng dấu chấm đều lên site, kể cả `Dockerfile` và `compose.yaml` bạn thêm ở các chương sau. Không sao, vì chúng không chứa bí mật; mật khẩu nằm trong `.env`, file này không bao giờ vào repo (chương 6).
+Với `path: .`, mọi file không bắt đầu bằng dấu chấm đều lên site, kể cả `Dockerfile` và `compose.yaml` bạn thêm ở các chương sau. Không sao, vì chúng không chứa bí mật; mật khẩu nằm trong `.env`, file này không bao giờ vào repo ([chương 6](../../06-compose/lessons/02-umami-postgres.md#1-mật-khẩu-vào-env)).
 
 ## 4. Chạy
 
@@ -102,10 +102,10 @@ Commit và push lên `main`. Trong tab **Actions**, lần chạy **Deploy Pages*
 
 | Lỗi trong log | Cách sửa |
 | --- | --- |
-| `Get Pages site failed` hoặc `Not Found` ở `configure-pages` | Chưa bật Pages với **Source: GitHub Actions** (bước 1) |
+| `Get Pages site failed` hoặc `Not Found` ở `configure-pages` | Chưa bật Pages với **Source: GitHub Actions** ([bước 1](#1-bật-pages)) |
 | `Branch "feat/..." is not allowed to deploy to github-pages` | Chỉ `main` được deploy. Merge vào `main` trước. |
-| `No artifacts named "github-pages" were found for this workflow run` | Upload và deploy nằm trong cùng một job: tách thành hai job `build` và `deploy` như mục 2 |
-| `Multiple artifacts named "github-pages" were unexpectedly found` | Đã bấm **Re-run** một lần chạy có upload và deploy cùng job, nên có thêm artifact trùng tên: tách hai job như mục 2, rồi push hoặc **Run workflow** để có lần chạy mới |
+| `No artifacts named "github-pages" were found for this workflow run` | Upload và deploy nằm trong cùng một job: tách thành hai job `build` và `deploy` như [mục 2](#2-workflow) |
+| `Multiple artifacts named "github-pages" were unexpectedly found` | Đã bấm **Re-run** một lần chạy có upload và deploy cùng job, nên có thêm artifact trùng tên: tách hai job như [mục 2](#2-workflow), rồi push hoặc **Run workflow** để có lần chạy mới |
 | `Resource not accessible by integration` | Thiếu `pages: write` hoặc `id-token: write` trong `permissions` |
 | Trang hiện nhưng không có CSS/ảnh | Link bắt đầu bằng `/`, hoặc sai hoa thường (`Style.css` khác `style.css` trên server) |
 

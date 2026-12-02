@@ -11,7 +11,7 @@ Làm theo thứ tự, ghi chú cho từng tiêu chí của rubric:
 
 ## Lỗi hay gặp
 
-- Mã theo dõi Umami trỏ tới `localhost:3000` nên trang trên GitHub Pages không đếm được lượt xem. Đó là giới hạn đã nói trong bài học, **không trừ điểm**; ảnh chụp Umami trên máy là đủ.
+- Mã theo dõi Umami trỏ tới `localhost:3000` nên trang trên GitHub Pages không đếm được lượt xem. Đó là giới hạn đã nói trong [bài học](../../../06-compose/lessons/02-umami-postgres.md#5-gắn-umami-vào-portfolio), **không trừ điểm**; ảnh chụp Umami trên máy là đủ.
 - Link CSS bắt đầu bằng `/` chạy ở localhost nhưng hỏng trên Pages.
 - `docker.yml` chỉ có `on: push` nên PR không được kiểm tra.
 - Healthcheck tự viết gọi sai cổng hoặc dùng lệnh không có trong image, nên service không bao giờ healthy và `up --wait` treo tới khi hết `retries`. Xem lý do bằng `docker inspect --format '{{json .State.Health}}' <container>`.

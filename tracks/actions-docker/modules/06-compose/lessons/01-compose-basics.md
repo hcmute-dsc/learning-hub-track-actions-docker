@@ -15,7 +15,7 @@ authors: [github:TienNHM]
 
 # compose.yaml đầu tiên
 
-Ở chương 5, chạy hai container nói chuyện với nhau đã cần cả chục lệnh. **Docker Compose** gom tất cả vào một file YAML, rồi một lệnh dựng cả hệ thống, một lệnh gỡ.
+Ở [chương 5](../../05-volumes-networks/lessons/02-networks.md), chạy hai container nói chuyện với nhau đã cần cả chục lệnh. **Docker Compose** gom tất cả vào một file YAML, rồi một lệnh dựng cả hệ thống, một lệnh gỡ.
 
 ## Một service
 
@@ -30,7 +30,7 @@ services:
 ```
 
 - `services`: danh sách các container cần chạy. Mỗi mục là một **service**.
-- `web`: tên service, cũng là tên máy trong network Compose tạo (chương 5).
+- `web`: tên service, cũng là tên máy trong network Compose tạo ([chương 5](../../05-volumes-networks/lessons/02-networks.md)).
 - `build: .`: build image từ `Dockerfile` ở thư mục hiện tại. Dùng image có sẵn thì ghi `image: nginx:1.30-alpine` thay cho `build`.
 - `ports`: giống `-p 8080:80`. Luôn để trong dấu nháy kép.
 

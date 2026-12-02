@@ -53,7 +53,7 @@ level=warning msg="The \"POSTGRES_PASSWORD\" variable is not set. Defaulting to 
 env file /.../portfolio/.env not found: ...
 ```
 
-Hai thông báo, hai cơ chế ở bài trước: `${POSTGRES_PASSWORD}` không có giá trị (chỉ là cảnh báo, nguy hiểm vì dễ bị bỏ qua), và `env_file: .env` không tìm thấy file (lỗi, dừng luôn).
+Hai thông báo, hai cơ chế ở [bài trước](02-umami-postgres.md#1-mật-khẩu-vào-env): `${POSTGRES_PASSWORD}` không có giá trị (chỉ là cảnh báo, nguy hiểm vì dễ bị bỏ qua), và `env_file: .env` không tìm thấy file (lỗi, dừng luôn).
 
 **Sửa:** `cp .env.example .env` rồi điền giá trị. Ai mới clone repo về cũng gặp lỗi này, nên README phải ghi bước tạo `.env`.
 
@@ -104,7 +104,7 @@ Log của Umami:
 Raw query failed. Code: `28P01`. Message: `password authentication failed for user "umami"`
 ```
 
-Postgres chỉ đặt mật khẩu **lần đầu khởi tạo volume** (chương 5). Volume cũ vẫn giữ mật khẩu cũ, còn Umami dùng mật khẩu mới.
+Postgres chỉ đặt mật khẩu **lần đầu khởi tạo volume** ([chương 5](../../05-volumes-networks/lessons/01-volumes.md)). Volume cũ vẫn giữ mật khẩu cũ, còn Umami dùng mật khẩu mới.
 
 **Sửa:** trả lại mật khẩu cũ. Hoặc, nếu dữ liệu không quan trọng, `docker compose down -v` để xóa volume và khởi tạo lại với mật khẩu mới.
 
