@@ -1,4 +1,4 @@
-Chương 1–2 chỉ cần Git, một trình soạn thảo và tài khoản GitHub (bạn đã có từ track Git/GitHub). Từ chương 3 cần **Docker**. Cài một lần, **trước buổi online đầu tiên**: mất khoảng 30–60 phút, lâu nhất là lần đầu trên Windows.
+Chương 1–2 chỉ cần Git, một trình soạn thảo và tài khoản GitHub (bạn đã có từ track Git/GitHub). Từ chương 3 cần **Docker**. Cài một lần, **trước khi học chương 3**: mất khoảng 30–60 phút, lâu nhất là lần đầu trên Windows.
 
 ## 1. Kiểm tra máy
 
@@ -52,7 +52,7 @@ docker compose version
 docker run hello-world
 ```
 
-Thấy phiên bản Docker, phiên bản Compose (v2 trở lên) và dòng **`Hello from Docker!`** là xong. Chụp màn hình kết quả `hello-world`, gửi vào kênh Discord của track (bài tập "Cài Docker và chạy hello-world").
+Thấy phiên bản Docker, phiên bản Compose (v2 trở lên) và dòng **`Hello from Docker!`** là xong. Chụp màn hình kết quả `hello-world`, gửi vào kênh Discord của track hoặc nhắn riêng cho mentor (bài tập "Cài Docker và chạy hello-world").
 
 ## 4. Chip Apple Silicon (arm64)
 
@@ -116,4 +116,16 @@ git commit -m "Dùng xuống dòng LF"
 
 Trong VS Code, góc dưới bên phải hiện `CRLF` hay `LF`; bấm vào để đổi cho từng file.
 
-Vẫn chưa được? Hỏi trong kênh Discord của track, kèm ảnh chụp lỗi và kết quả `docker --version`.
+Vẫn chưa được? Hỏi theo mục "Hỏi ở đâu" bên dưới, kèm ảnh chụp lỗi và kết quả `docker --version`.
+
+## 8. Hỏi ở đâu
+
+**Không có câu hỏi nào là ngớ ngẩn.** Mentor viết track này vì muốn bạn hỏi. Câu bạn đang thắc mắc, chắc chắn có người khác cũng đang thắc mắc.
+
+- **Hỏi chung:** kênh Discord của track trên server HCMUTE DSC. Hỏi ở đây thì người khác cũng học được từ câu trả lời.
+- **Hỏi riêng:** ngại hỏi trước mọi người thì nhắn riêng (DM) cho mentor của track trên Discord: **@TienNHM**. Hỏi riêng cũng hoàn toàn bình thường. Ảnh chụp màn hình mà bài tập yêu cầu gửi vào kênh chung cũng gửi riêng cho mentor được.
+- **Sau khi nộp bài:** trả lời ngay trong mục "Trao đổi với mentor" dưới nhận xét của bài.
+
+Mọi người trong CLB theo [Quy tắc ứng xử](https://github.com/hcmute-dsc/.github/blob/master/CODE_OF_CONDUCT.md): không ai được chê câu hỏi của bạn, và câu hỏi riêng được giữ kín. Bị đối xử không đúng thì nhắn riêng Ban chủ nhiệm trên Discord.
+
+Khi hỏi, gửi kèm: bạn đang ở bài nào, lệnh đã chạy (hoặc **link lần chạy** trong tab Actions), và ảnh chụp lỗi. Nếu lỗi có mật khẩu, nội dung file `.env` hay token thì **che phần đó** trước khi gửi.

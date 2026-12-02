@@ -9,6 +9,7 @@ objectives:
   - "Chạy kiểm tra trên pull request mà không deploy"
 prerequisites:
   - actions-docker/deploy-pages/pages-workflow
+terms: [CI, lychee, pull request]
 authors: [github:TienNHM]
 ---
 

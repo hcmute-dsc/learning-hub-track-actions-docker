@@ -8,6 +8,7 @@ objectives:
   - "Chạy Postgres với named volume và kiểm tra dữ liệu còn sau khi tạo lại container"
 prerequisites:
   - actions-docker/docker-basics/docker-commands
+terms: [volume, named volume, bind mount, Postgres, Umami]
 authors: [github:TienNHM]
 ---
 

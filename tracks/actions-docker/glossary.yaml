@@ -1,0 +1,532 @@
+# Từ vựng của track (TEACHING.md T1, CONTENT-SPECIFICATION §3.1c).
+# Site tạo từ file này: tab "Từ vựng", hộp "Từ mới trong bài" của mỗi bài (từ `terms:`
+# trong front matter của bài), và chú thích ở lần đầu từ đó xuất hiện trong bài.
+#
+#   term       bắt buộc  chữ người học gặp, giữ tiếng Anh
+#   expansion            dạng đầy đủ, khi term là viết tắt hoặc rút gọn
+#   literal              nghĩa đen của chữ, tiếng Việt
+#   meaning    bắt buộc  nó làm gì trong track này, một hai câu
+#   example              một lệnh hoặc một dòng có dùng chữ này
+#   see                  từ liên quan, phải có trong file này
+#
+# Phần lớn định nghĩa chép từ track github-actions-basics và docker-basics để các track nói giống nhau.
+# Từ riêng của track này (nginx, Postgres, pg_isready, stack, Exited, curl, failure, self-hosted runner,
+# metadata-action, buildx, type=gha, org.opencontainers.image.source) viết mới.
+
+# Chương 1
+- term: GitHub Actions
+  literal: các hành động của GitHub
+  meaning: Dịch vụ của GitHub tự chạy các việc (test, build, deploy) mỗi khi có chuyện xảy ra trong repo, trên máy của GitHub.
+  see: [workflow, runner]
+
+- term: workflow
+  literal: quy trình làm việc
+  meaning: Một file YAML trong .github/workflows/ mô tả khi nào chạy (event) và chạy những job nào.
+  example: .github/workflows/hello.yml
+  see: [event, job]
+
+- term: event
+  literal: sự kiện
+  meaning: Chuyện xảy ra trong repo làm workflow chạy, khai báo ở khóa on, ví dụ push hay pull_request.
+  example: 'on: push'
+  see: [workflow]
+
+- term: job
+  literal: công việc
+  meaning: Một nhóm step chạy trên cùng một runner. Các job mặc định chạy song song, mỗi job một máy riêng.
+  see: [step, runner, needs]
+
+- term: step
+  literal: bước
+  meaning: Một bước trong job, hoặc chạy lệnh shell (run), hoặc dùng một action (uses). Các step chạy lần lượt trên cùng một máy.
+  example: 'run: ls -la'
+  see: [job]
+
+- term: runner
+  literal: người chạy
+  meaning: Máy ảo mới tinh mà GitHub cấp để chạy một job. Chưa có code của bạn, chạy xong thì bị xóa.
+  example: 'runs-on: ubuntu-latest'
+  see: [job, checkout]
+
+- term: YAML
+  expansion: YAML Ain't Markup Language
+  literal: YAML không phải ngôn ngữ đánh dấu
+  meaning: Cách viết dữ liệu dễ đọc bằng khóa, giá trị, danh sách và thụt lề bằng dấu cách. File workflow viết bằng YAML.
+  example: 'runs-on: ubuntu-latest'
+
+- term: log
+  literal: nhật ký
+  meaning: Mọi dòng chữ các lệnh in ra trong một lần chạy, xem trong tab Actions theo từng step.
+  see: [exit code]
+
+- term: exit code
+  literal: mã thoát
+  meaning: Con số một lệnh trả về khi kết thúc. 0 là thành công; khác 0 là thất bại và làm step đỏ.
+  example: echo $?
+  see: [log]
+
+- term: re-run
+  literal: chạy lại
+  meaning: Chạy lại một lần chạy với đúng commit cũ trên runner mới, dùng khi lỗi không do code (mạng, lỗi tạm thời).
+  see: [log]
+
+- term: checkout
+  literal: lấy ra
+  meaning: Action actions/checkout clone repo của bạn vào runner. Thiếu nó, runner không có file nào của repo.
+  example: 'uses: actions/checkout@v7'
+  see: [runner]
+
+- term: actionlint
+  literal: công cụ soi lỗi action
+  meaning: Chương trình kiểm tra file workflow trên máy trước khi push, bắt lỗi cú pháp, biểu thức và một số lỗi bảo mật.
+  example: docker run --rm -v "$(pwd):/repo" -w /repo rhysd/actionlint:1.7.12 -color
+
+
+# Chương 2
+- term: GitHub Pages
+  literal: các trang của GitHub
+  meaning: Dịch vụ phục vụ trang web tĩnh (HTML, CSS, ảnh) miễn phí từ một repo public.
+  example: https://ten-ban.github.io/portfolio/
+  see: [deploy]
+
+- term: deploy
+  literal: triển khai
+  meaning: Đưa phiên bản mới lên chỗ người dùng truy cập được, ví dụ lên GitHub Pages hay lên server.
+  see: [environment]
+
+- term: permissions
+  literal: các quyền
+  meaning: Khóa trong workflow nói GITHUB_TOKEN của job được làm gì, ví dụ contents read, pages write. Ghi ở cấp job thì thay hẳn cấp workflow.
+  example: 'permissions: { contents: read }'
+  see: [GITHUB_TOKEN]
+
+- term: needs
+  literal: cần
+  meaning: Khóa bắt một job chờ job khác xong và chỉ chạy khi job đó xanh.
+  example: 'needs: check-links'
+  see: [job]
+
+- term: artifact
+  literal: sản phẩm, đồ tạo tác
+  meaning: File hoặc thư mục một job gửi lên GitHub để còn lại sau khi runner bị xóa; job khác hoặc người dùng tải về theo tên.
+  example: 'uses: actions/upload-artifact@v7'
+  see: [cache]
+
+- term: environment
+  literal: môi trường
+  meaning: Một đích deploy có tên (github-pages, production), có secrets, variables và luật bảo vệ riêng.
+  example: 'environment: production'
+
+- term: concurrency
+  literal: tính đồng thời
+  meaning: Khóa gom các lần chạy cùng group để chúng xếp hàng hoặc hủy nhau, thay vì chạy chồng lên nhau.
+  example: 'concurrency: { group: pages, cancel-in-progress: false }'
+
+- term: CI
+  expansion: Continuous Integration
+  literal: tích hợp liên tục
+  meaning: Mỗi thay đổi đều được tự động build và kiểm tra trước khi gộp vào nhánh chính.
+  see: [pipeline]
+
+- term: lychee
+  literal: quả vải
+  meaning: Công cụ đọc file HTML và kiểm tra từng link; với --offline chỉ kiểm tra link trong repo.
+  example: lychee --offline '**/*.html'
+
+- term: pull request
+  literal: yêu cầu kéo, yêu cầu gộp
+  meaning: Lời đề nghị gộp các commit trên một nhánh vào nhánh khác (thường là main), để người khác xem và CI kiểm tra trước.
+
+
+# Chương 3
+- term: Docker
+  literal: công nhân bốc xếp ở bến cảng
+  meaning: Công cụ đóng gói ứng dụng cùng mọi thứ nó cần thành image, rồi chạy image đó thành container giống nhau trên mọi máy.
+  example: docker --version
+  see: [image, container]
+
+- term: image
+  literal: ảnh, bản chụp
+  meaning: Bản đóng gói CHỈ ĐỌC của một ứng dụng gồm hệ điều hành tối giản, phần mềm, file và lệnh khởi động. Giống công thức nấu ăn, hay class trong lập trình.
+  example: nginx:1.30-alpine
+  see: [container, layer, tag]
+
+- term: container
+  literal: thùng hàng (container chở hàng)
+  meaning: Một bản ĐANG CHẠY của image. Với hệ điều hành, nó là một tiến trình bình thường bị cách ly, có file, mạng và tên máy riêng. Giống món ăn nấu từ công thức, hay object tạo từ class.
+  example: docker run nginx:1.30-alpine
+  see: [image]
+
+- term: registry
+  literal: sổ đăng ký, kho lưu
+  meaning: Kho chứa image trên mạng để tải về và chia sẻ, ví dụ Docker Hub và GHCR.
+  example: docker pull nginx:1.30-alpine
+  see: [Docker Hub, GHCR]
+
+- term: Docker Hub
+  meaning: Registry mặc định của Docker ở docker.io. Image không ghi registry, như nginx, được lấy từ đây.
+  see: [registry, GHCR]
+
+- term: kernel
+  literal: nhân, lõi
+  meaning: Phần lõi của hệ điều hành, quản lý CPU, bộ nhớ, file và mạng. Mọi container trên một máy dùng chung kernel Linux của máy đó.
+  see: [container]
+
+- term: Docker Desktop
+  meaning: Ứng dụng cài Docker trên Windows và macOS. Nó chạy một máy Linux nhỏ ở bên dưới (trên Windows là WSL2) vì container cần kernel Linux.
+  see: [kernel]
+
+- term: docker run
+  literal: chạy
+  meaning: Tạo một container mới từ image rồi khởi động nó. Mỗi lần docker run là một container MỚI.
+  example: docker run -d --name web -p 8080:80 nginx:1.30-alpine
+  see: [container, detached]
+
+- term: detached
+  literal: tách ra
+  meaning: Chạy container ở chế độ nền, trả lại terminal cho bạn ngay. Bật bằng cờ -d.
+  example: docker run -d nginx:1.30-alpine
+  see: [docker run, logs]
+
+- term: port
+  literal: cổng
+  meaning: Số hiệu (0 tới 65535) để phân biệt các chương trình mạng trên cùng một máy. nginx lắng nghe cổng 80, Postgres cổng 5432.
+
+- term: ps
+  expansion: process status
+  literal: trạng thái tiến trình
+  meaning: Liệt kê container đang chạy. Thêm -a (all) để thấy cả container đã dừng.
+  example: docker ps -a
+  see: [container]
+
+- term: logs
+  literal: nhật ký
+  meaning: Những gì tiến trình trong container in ra màn hình. Chỗ xem đầu tiên khi container chạy không như ý.
+  example: docker logs -f web
+  see: [detached]
+
+- term: exec
+  expansion: execute
+  literal: thực thi
+  meaning: Chạy thêm một lệnh bên trong một container đang chạy.
+  example: docker exec web ls /usr/share/nginx/html
+
+- term: nginx
+  meaning: Phần mềm máy chủ web nhẹ và phổ biến. Track dùng image nginx để phục vụ các file HTML, CSS của portfolio.
+  example: docker run -d -p 8080:80 nginx:1.30-alpine
+  see: [image, port]
+
+
+# Chương 4
+- term: Dockerfile
+  literal: tệp của Docker
+  meaning: File văn bản liệt kê từng bước tạo một image. Docker đọc từ trên xuống. Tên file đúng là Dockerfile, không có đuôi.
+  example: FROM nginx:1.30-alpine
+  see: [build, FROM]
+
+- term: build
+  literal: xây dựng
+  meaning: Đọc Dockerfile và tạo ra image.
+  example: docker build -t my-site:dev .
+  see: [Dockerfile, build context]
+
+- term: FROM
+  literal: từ
+  meaning: Lệnh đầu tiên của Dockerfile, chọn base image.
+  example: FROM nginx:1.30-alpine
+
+- term: COPY
+  literal: chép
+  meaning: Chép file từ build context trên máy bạn vào trong image.
+  example: COPY site/ /usr/share/nginx/html/
+  see: [build context]
+
+- term: EXPOSE
+  literal: phơi ra
+  meaning: Ghi chú container lắng nghe cổng nào. Nó KHÔNG tự mở cổng ra máy bạn; vẫn cần -p.
+  example: EXPOSE 80
+
+- term: build context
+  literal: bối cảnh build
+  meaning: Thư mục bạn đưa cho docker build (dấu chấm cuối lệnh). COPY chỉ lấy được file trong thư mục này.
+  example: docker build -t my-site:dev .
+  see: [build, .dockerignore]
+
+- term: .dockerignore
+  literal: danh sách Docker bỏ qua
+  meaning: File liệt kê những gì KHÔNG đưa vào build context, cú pháp giống .gitignore. Giúp build nhanh hơn và không lọt file bí mật vào image.
+  example: .env
+  see: [build context]
+
+- term: layer
+  literal: lớp
+  meaning: Một lớp thay đổi trong image. Mỗi lệnh FROM, COPY, RUN tạo một layer. Image là chồng các layer chỉ đọc.
+  example: docker history my-site:dev
+  see: [cache]
+
+- term: cache
+  literal: bộ nhớ đệm
+  meaning: Docker giữ lại layer đã build. Bước nào có đầu vào giống lần trước thì dùng lại layer cũ (CACHED) thay vì chạy lại.
+  see: [layer]
+
+- term: tag
+  literal: nhãn
+  meaning: Phần sau dấu hai chấm trong tên image, thường là phiên bản. Một image có thể có nhiều tag.
+  example: my-site:1.0.0
+  see: [latest]
+
+- term: latest
+  literal: mới nhất
+  meaning: Tag mặc định khi bạn không ghi tag. Chỉ là một cái tên, không tự cập nhật và không cho biết đó là phiên bản nào.
+  example: docker run nginx
+  see: [tag]
+
+- term: RUN
+  literal: chạy
+  meaning: Lệnh Dockerfile chạy một câu lệnh lúc build, ví dụ cài thư viện, và lưu kết quả thành một layer.
+  example: RUN npm ci
+  see: [layer]
+
+- term: prune
+  literal: tỉa cành
+  meaning: Xóa hàng loạt thứ không còn dùng, như image lơ lửng hay container đã dừng.
+  example: docker image prune
+
+
+# Chương 5
+- term: volume
+  literal: ổ chứa (như một ổ đĩa)
+  meaning: Vùng lưu trữ do Docker quản lý, nằm NGOÀI container. Gắn vào container thì dữ liệu còn lại khi container bị xóa.
+  example: docker volume ls
+  see: [named volume]
+
+- term: named volume
+  literal: volume có tên
+  meaning: Volume bạn đặt tên, ví dụ pgdata, để dùng lại cho container sau.
+  example: docker run -v pgdata:/var/lib/postgresql postgres:18-alpine
+  see: [volume]
+
+- term: bind mount
+  literal: buộc vào (gắn thẳng một thư mục)
+  meaning: Gắn thẳng một thư mục trên máy bạn vào container. Sửa file trên máy là container thấy ngay. Tiện khi đang phát triển.
+  example: -v ./site:/usr/share/nginx/html
+
+- term: Postgres
+  expansion: PostgreSQL
+  meaning: Hệ quản trị cơ sở dữ liệu mã nguồn mở. Trong track, Umami lưu dữ liệu thống kê vào Postgres chạy trong container.
+  example: postgres:18-alpine
+  see: [volume, Umami]
+
+- term: Umami
+  meaning: Công cụ thống kê lượt xem trang web, mã nguồn mở, chạy bằng image có sẵn và lưu dữ liệu vào Postgres.
+  see: [service]
+
+- term: network
+  literal: mạng
+  meaning: Mạng ảo Docker tạo để nối các container. Trên network do bạn tạo, container gọi nhau bằng tên.
+  example: docker network create lab
+  see: [DNS]
+
+- term: DNS
+  expansion: Domain Name System
+  literal: hệ thống tên miền
+  meaning: Dịch vụ đổi tên (như db) thành địa chỉ IP. Docker có DNS nội bộ cho mỗi network do bạn tạo.
+  see: [network]
+
+- term: localhost
+  literal: máy cục bộ, chính máy này
+  meaning: Tên trỏ về CHÍNH máy đang gọi. Trong container, localhost là chính container đó, không phải máy bạn.
+  example: http://localhost:8080
+  see: [network]
+
+
+# Chương 6
+- term: Compose
+  literal: soạn, sắp xếp
+  meaning: Công cụ đọc một file mô tả nhiều container, rồi tạo network, volume và chạy tất cả bằng một lệnh.
+  example: docker compose up -d
+  see: [service, compose.yaml]
+
+- term: compose.yaml
+  meaning: File mô tả các service, volume, network của một ứng dụng cho Docker Compose. Tên cũ là docker-compose.yml.
+  see: [Compose, YAML]
+
+- term: service
+  literal: dịch vụ
+  meaning: Một thành phần của ứng dụng trong compose.yaml, ví dụ web, umami, db. Tên service cũng là tên máy trong network.
+  see: [Compose]
+
+- term: up
+  literal: dựng lên
+  meaning: Tạo network, volume và chạy mọi service trong compose.yaml.
+  example: docker compose up -d
+  see: [down]
+
+- term: down
+  literal: hạ xuống
+  meaning: Dừng và xóa container và network của project. Volume vẫn giữ, trừ khi thêm -v.
+  example: docker compose down
+  see: [up]
+
+- term: .env
+  literal: file môi trường
+  meaning: File chứa các dòng TÊN=giá trị, thường là mật khẩu. Compose tự đọc file này. Không bao giờ commit lên Git.
+  example: POSTGRES_PASSWORD=doi-mat-khau-nay
+  see: [env_file, .env.example]
+
+- term: .env.example
+  meaning: Bản mẫu của .env, có đủ tên biến nhưng giá trị giả. File này được commit để người khác biết cần điền gì.
+  see: [.env]
+
+- term: env_file
+  literal: file biến môi trường
+  meaning: Khóa trong compose.yaml đưa MỌI biến trong một file vào bên trong container.
+  example: 'env_file: .env'
+  see: [.env]
+
+- term: healthcheck
+  literal: khám sức khỏe
+  meaning: Lệnh Docker chạy định kỳ trong container để hỏi ứng dụng đã sẵn sàng chưa. Lệnh trả về 0 thì container là healthy.
+  example: pg_isready -U umami -d umami
+  see: [healthy, depends_on]
+
+- term: healthy
+  literal: khỏe mạnh
+  meaning: Trạng thái của container khi healthcheck đã thành công. Các trạng thái khác là starting và unhealthy.
+  see: [healthcheck]
+
+- term: depends_on
+  literal: phụ thuộc vào
+  meaning: Khóa trong compose.yaml nói service này cần service kia khởi động trước.
+  example: 'depends_on: [db]'
+  see: [healthcheck]
+
+- term: pg_isready
+  literal: Postgres sẵn sàng chưa
+  meaning: Lệnh có sẵn trong image postgres, hỏi Postgres đã nhận kết nối chưa; trả exit code 0 khi đã sẵn sàng. Dùng làm healthcheck cho service db.
+  example: pg_isready -U umami -d umami
+  see: [healthcheck, Postgres]
+
+- term: stack
+  literal: chồng, cụm
+  meaning: Cả nhóm service chạy cùng nhau thành một hệ thống, ở đây là portfolio, Umami và Postgres trong compose.yaml.
+  see: [Compose, service]
+
+- term: Exited
+  literal: đã thoát
+  meaning: 'Trạng thái của container đã dừng. Số trong ngoặc là exit code: 0 là dừng bình thường, khác 0 là có lỗi, đọc logs để biết vì sao.'
+  example: Exited (1)
+  see: [exit code, logs]
+
+- term: README
+  literal: đọc tôi
+  meaning: File giới thiệu ở gốc repo, cho biết dự án làm gì, cần cài gì, chạy thế nào. Người khác đọc file này đầu tiên.
+  see: [rubric]
+
+
+# Chương 7
+- term: curl
+  expansion: client URL
+  literal: trình gọi địa chỉ web
+  meaning: Lệnh gửi yêu cầu HTTP từ terminal. Có cờ -f thì curl trả exit code khác 0 khi trang trả lỗi (mã 400 trở lên), nên dùng được để kiểm tra trong CI.
+  example: curl -fsS http://localhost:8080/
+  see: [exit code]
+
+- term: failure
+  literal: thất bại
+  meaning: Hàm dùng trong if để step chỉ chạy khi có step trước đó đỏ, thường để in log giúp tìm lỗi.
+  example: 'if: failure()'
+  see: [always]
+
+- term: always
+  literal: luôn luôn
+  meaning: Hàm dùng trong if để step vẫn chạy kể cả khi step trước đã đỏ.
+  example: 'if: always()'
+
+- term: self-hosted runner
+  literal: runner tự quản
+  meaning: Runner chạy trên máy của bạn hay của công ty thay vì máy GitHub cấp. Máy không bị xóa sau mỗi job nên phải tự dọn dẹp.
+  see: [runner]
+
+- term: GHCR
+  expansion: GitHub Container Registry
+  literal: kho container của GitHub
+  meaning: Registry của GitHub ở địa chỉ ghcr.io, gắn với tài khoản GitHub của bạn.
+  example: ghcr.io/ten-ban/my-site:1.0.0
+  see: [registry, Docker Hub]
+
+- term: GITHUB_TOKEN
+  literal: token của GitHub
+  meaning: Token GitHub tự tạo cho mỗi job, chỉ dùng cho repo hiện tại, quyền theo permissions, hết hạn khi job xong.
+  example: ${{ secrets.GITHUB_TOKEN }}
+  see: [permissions]
+
+- term: metadata-action
+  meaning: Action docker/metadata-action tính tên image và các tag (main, sha-…, số phiên bản) từ nhánh, commit hay tag Git vừa push.
+  example: ghcr.io/an/portfolio:sha-1a2b3c4
+  see: [tag, GHCR]
+
+- term: buildx
+  meaning: Bộ build mới của Docker, đứng sau lệnh docker build. Trong CI, setup-buildx-action bật nó để dùng được các tuỳ chọn như cache type=gha.
+  example: docker buildx build .
+  see: [build, type=gha]
+
+- term: type=gha
+  expansion: type = GitHub Actions
+  literal: 'loại: cache của GitHub Actions'
+  meaning: 'Tuỳ chọn cache của build-push-action: lưu layer vào cache của GitHub Actions, để lần build sau trên một runner mới vẫn dùng lại được.'
+  example: 'cache-from: type=gha'
+  see: [cache, layer, buildx]
+
+- term: org.opencontainers.image.source
+  literal: nguồn của image (theo chuẩn OCI)
+  meaning: Label gắn vào image, ghi link tới repo chứa mã nguồn. GHCR đọc label này để nối package với repo của bạn.
+  see: [GHCR, metadata-action]
+
+- term: visibility
+  literal: mức hiển thị
+  meaning: Package trên GHCR là public (ai cũng pull được) hay private (phải đăng nhập và có quyền).
+  see: [GHCR]
+
+- term: secret
+  literal: bí mật
+  meaning: Giá trị nhạy cảm (token, mật khẩu) cất mã hóa trong Settings, chỉ gửi tới job cần nó, bị che thành *** trong log.
+  example: ${{ secrets.DEPLOY_TOKEN }}
+
+- term: fork
+  literal: rẽ nhánh
+  meaning: Bản chép một repo sang tài khoản khác; người đó sửa được mọi thứ rồi mở PR về repo gốc.
+  see: [pull_request_target]
+
+- term: pull_request_target
+  literal: đích của pull request (nhánh nhận)
+  meaning: Event chạy workflow của nhánh chính với secret và token ghi, kể cả cho PR từ fork. Không bao giờ checkout và chạy code của PR trong đó.
+  see: [fork]
+
+- term: commit SHA
+  literal: mã băm của commit
+  meaning: Chuỗi 40 ký tự định danh một commit, tính từ nội dung nên không thể bị dời như tag.
+  example: 3d3c42e5aac5ba805825da76410c181273ba90b1
+  see: [tag]
+
+- term: Dependabot
+  literal: robot lo phụ thuộc
+  meaning: Robot của GitHub định kỳ kiểm tra action và thư viện, có bản mới thì mở PR cập nhật.
+  example: .github/dependabot.yml
+
+
+# Chương 8
+- term: badge
+  literal: huy hiệu
+  meaning: Ảnh nhỏ trong README hiện passing hoặc failing theo lần chạy gần nhất của một workflow.
+  example: '[![Docker](https://github.com/an/portfolio/actions/workflows/docker.yml/badge.svg)](...)'
+
+- term: pipeline
+  literal: đường ống
+  meaning: Chuỗi bước tự động nối nhau từ lúc có thay đổi tới lúc thay đổi đến tay người dùng, như test rồi deploy.
+  see: [CI]
+
+- term: rubric
+  literal: bảng tiêu chí chấm
+  meaning: Danh sách tiêu chí mentor dùng để chấm bài, mỗi tiêu chí có trọng số.
+  see: [README]

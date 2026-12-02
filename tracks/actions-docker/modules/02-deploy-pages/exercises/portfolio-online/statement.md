@@ -1,6 +1,6 @@
 Đưa portfolio của bạn lên GitHub Pages bằng workflow ở chương này, có job kiểm tra link chạy trước hai job build và deploy. Đánh dấu từng mục khi xong.
 
-Trước buổi online đầu tiên, gửi link trang Pages của bạn vào kênh Discord của track để mentor biết bạn đã xong phần này.
+Xong thì gửi link trang Pages của bạn vào kênh Discord của track để mentor biết bạn đã xong phần này. Ngại gửi chỗ đông người thì nhắn riêng (DM) cho mentor **@TienNHM** trên Discord, cũng được tính như nhau.
 
 <details>
 <summary>Gợi ý nếu bị lỗi</summary>

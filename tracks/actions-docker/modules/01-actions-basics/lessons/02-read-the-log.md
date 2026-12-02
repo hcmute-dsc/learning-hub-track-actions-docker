@@ -9,6 +9,7 @@ objectives:
   - "Biết chỗ học tiếp về secrets và lịch chạy"
 prerequisites:
   - actions-docker/actions-basics/first-workflow
+terms: [log, exit code, re-run, checkout, actionlint]
 authors: [github:TienNHM]
 ---
 
@@ -64,7 +65,7 @@ Không in gì nghĩa là không thấy lỗi. `${PWD}` là thư mục hiện t�
 
 ## Học thêm: secrets và lịch chạy
 
-Track này chỉ dùng phần Actions cần cho portfolio. Hai chủ đề hay dùng khác đã có ở track [Tự động hoá với Discord](https://learn.hcmute-dsc.io.vn/tracks/discord-webhook-automation):
+Track này chỉ dùng phần Actions cần cho portfolio. Hai chủ đề hay dùng khác đã có ở track [Tự động hoá với Discord](/tracks/discord-webhook-automation):
 
 - **Chương 5 "Giữ bí mật":** lưu giá trị bí mật trong **GitHub Secrets** và đọc nó trong workflow.
 - **Chương 6 "Tự động theo lịch":** chạy workflow theo giờ hẹn bằng `schedule` và cron, báo khi workflow lỗi.

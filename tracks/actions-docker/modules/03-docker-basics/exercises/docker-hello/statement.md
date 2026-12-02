@@ -4,7 +4,7 @@ Cài Docker theo tab **Cài đặt** của track, rồi chạy:
 docker run hello-world
 ```
 
-Chụp màn hình terminal có dòng `Hello from Docker!` và gửi vào kênh Discord của track **trước buổi online đầu tiên**. Mentor dùng danh sách này để biết ai cần giúp cài đặt ở đầu buổi.
+Chụp màn hình terminal có dòng `Hello from Docker!` và gửi vào kênh Discord của track. Ngại gửi chỗ đông người thì nhắn riêng (DM) cho mentor **@TienNHM** trên Discord, cũng được tính như nhau. Mentor dùng ảnh này để biết ai đã cài xong và ai cần giúp cài đặt.
 
 Sau đó thử các lệnh của bài "Chạy, xem, vào trong, dọn dẹp" và đánh dấu từng mục khi xong.
 

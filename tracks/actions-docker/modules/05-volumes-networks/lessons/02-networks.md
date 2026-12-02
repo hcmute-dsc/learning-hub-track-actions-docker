@@ -8,6 +8,7 @@ objectives:
   - "Phân biệt cổng mở ra máy bạn (-p) và cổng giữa các container"
 prerequisites:
   - actions-docker/volumes-networks/volumes
+terms: [network, DNS, localhost]
 authors: [github:TienNHM]
 ---
 

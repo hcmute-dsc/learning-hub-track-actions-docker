@@ -9,6 +9,7 @@ objectives:
   - "Dùng ps, logs, exec, stop, rm để quản lý container"
 prerequisites:
   - actions-docker/docker-basics/image-container
+terms: [docker run, detached, port, ps, logs, exec, nginx]
 authors: [github:TienNHM]
 ---
 

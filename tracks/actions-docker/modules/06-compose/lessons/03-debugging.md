@@ -8,12 +8,13 @@ objectives:
   - "Dùng docker compose ps và logs để tìm nguyên nhân"
 prerequisites:
   - actions-docker/compose/umami-postgres
+terms: [stack, Exited, README]
 authors: [github:TienNHM]
 ---
 
 # Gỡ lỗi Compose: 4 lỗi hay gặp
 
-Mỗi mục dưới đây là một lỗi được **cố tình tạo ra**. Hãy làm theo để thấy lỗi tận mắt, đọc thông báo, rồi sửa. Buổi online thứ hai cũng luyện đúng các lỗi này.
+Mỗi mục dưới đây là một lỗi được **cố tình tạo ra**. Hãy làm theo để thấy lỗi tận mắt, đọc thông báo, rồi sửa.
 
 Quy trình chung khi stack không chạy:
 

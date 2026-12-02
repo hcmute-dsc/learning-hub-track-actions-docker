@@ -9,6 +9,7 @@ objectives:
   - "Giải thích permissions, environment và needs trong hai job build và deploy"
 prerequisites:
   - actions-docker/actions-basics/read-the-log
+terms: [GitHub Pages, deploy, permissions, needs, artifact, environment, concurrency]
 authors: [github:TienNHM]
 ---
 

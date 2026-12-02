@@ -10,6 +10,7 @@ objectives:
   - "Tránh chèn dữ liệu người dùng thẳng vào lệnh run"
 prerequisites:
   - actions-docker/actions-docker/push-to-ghcr
+terms: [secret, fork, pull_request_target, commit SHA, Dependabot]
 authors: [github:TienNHM]
 ---
 
@@ -152,7 +153,7 @@ updates:
 
 ## Học tiếp
 
-Pipeline của bạn đã build, kiểm tra và đẩy image lên GHCR. Muốn làm image tốt hơn nữa thì học track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):
+Pipeline của bạn đã build, kiểm tra và đẩy image lên GHCR. Muốn làm image tốt hơn nữa thì học track [Docker nâng cao](/tracks/docker-intermediate):
 
 - chương 2 "Tối ưu và bảo mật image": multi-stage cho app front-end, chạy không phải root, quét lỗ hổng bằng Trivy;
 - chương 4 "Phát hành và phân phối image": ghim digest, build một image cho cả máy Intel/AMD lẫn ARM.

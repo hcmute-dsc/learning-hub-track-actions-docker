@@ -3,7 +3,7 @@ slug: compose-quiz
 title: "Kiểm tra: Docker Compose"
 type: quiz
 difficulty: medium
-lesson: umami-postgres
+lesson: compose-debugging
 estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:

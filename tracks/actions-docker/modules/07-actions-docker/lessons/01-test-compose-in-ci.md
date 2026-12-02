@@ -10,6 +10,7 @@ objectives:
 prerequisites:
   - actions-docker/compose/umami-postgres
   - actions-docker/deploy-pages/link-check
+terms: [curl, failure, always, self-hosted runner]
 authors: [github:TienNHM]
 ---
 
