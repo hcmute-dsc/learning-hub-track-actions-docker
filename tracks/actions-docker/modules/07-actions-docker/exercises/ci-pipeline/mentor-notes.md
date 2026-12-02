@@ -14,4 +14,4 @@
 
 ## Góp ý nên tránh
 
-- Bắt ghim action bằng SHA hay bật Dependabot: bài học chỉ giới thiệu, không bắt buộc.
+- Bắt ghim action bằng SHA hay bật Dependabot: [bài học](../../lessons/03-workflow-security.md#6-ghim-phiên-bản-action) chỉ giới thiệu, không bắt buộc.

@@ -15,7 +15,7 @@ authors: [github:TienNHM]
 
 # Chạy, xem, vào trong, dọn dẹp
 
-Bài này dùng image `nginx:1.30-alpine`: web server nginx trên Alpine Linux, chính là thứ chương 4 dùng để chạy portfolio.
+Bài này dùng image `nginx:1.30-alpine`: web server nginx trên Alpine Linux, chính là thứ [chương 4](../../04-dockerfile/lessons/01-first-dockerfile.md) dùng để chạy portfolio.
 
 Trên Windows, gõ các lệnh Docker trong **PowerShell** hoặc terminal của WSL. Git Bash tự đổi các đường dẫn bắt đầu bằng `/` (như `/usr/share/nginx/html`) thành đường dẫn Windows, làm lệnh `exec` bên dưới báo lỗi `No such file or directory`.
 
@@ -89,7 +89,7 @@ docker run --rm -e TEN=An alpine:3.22 sh -c 'echo "Xin chào $TEN"'
 Xin chào An
 ```
 
-`--rm` tự xóa container khi nó chạy xong, khỏi phải dọn. Chương 5 dùng `-e` để đặt mật khẩu cho Postgres.
+`--rm` tự xóa container khi nó chạy xong, khỏi phải dọn. [Chương 5](../../05-volumes-networks/lessons/01-volumes.md) dùng `-e` để đặt mật khẩu cho Postgres.
 
 ## Dừng và xóa
 
@@ -99,7 +99,7 @@ docker rm web        # xóa container đã dừng
 docker rm -f web     # dừng và xóa luôn
 ```
 
-Container đã xóa thì mọi file được tạo **bên trong** nó cũng mất. Chương 5 học cách giữ dữ liệu bằng volume.
+Container đã xóa thì mọi file được tạo **bên trong** nó cũng mất. [Chương 5](../../05-volumes-networks/lessons/01-volumes.md) học cách giữ dữ liệu bằng volume.
 
 Dọn image không dùng nữa: `docker image ls` để xem, `docker image rm <tên:tag>` để xóa.
 

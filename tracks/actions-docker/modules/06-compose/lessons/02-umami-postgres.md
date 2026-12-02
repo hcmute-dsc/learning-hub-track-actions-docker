@@ -123,7 +123,7 @@ volumes:
 | `env_file: .env` | Đưa **mọi biến** trong `.env` vào bên trong container, giống nhiều `-e`. Umami đọc `APP_SECRET` theo cách này. |
 | `environment:` | Đặt biến trực tiếp, giống `-e KEY=value`. |
 
-**`DATABASE_URL`** có dạng `postgresql://<user>:<mật khẩu>@<máy>:<cổng>/<database>`. Máy là `db`: tên service, như chương 5.
+**`DATABASE_URL`** có dạng `postgresql://<user>:<mật khẩu>@<máy>:<cổng>/<database>`. Máy là `db`: tên service, như [chương 5](../../05-volumes-networks/lessons/02-networks.md).
 
 **`db` không có `ports`.** Chỉ Umami cần nói chuyện với Postgres, qua network nội bộ. Không mở cổng database ra máy.
 
@@ -132,7 +132,7 @@ volumes:
 **Healthcheck và depends_on:**
 
 - `healthcheck` là lệnh Docker chạy định kỳ trong container để hỏi "bạn ổn chưa?". Lệnh trả về 0 là **healthy**. `pg_isready` hỏi Postgres đã nhận kết nối chưa; Umami có sẵn đường dẫn `/api/heartbeat`.
-- `depends_on` với `condition: service_healthy`: Umami chỉ được khởi động khi `db` đã **healthy**. Chỉ ghi `depends_on: [db]` thì Compose chỉ chờ container `db` **bắt đầu chạy**, lúc Postgres chưa sẵn sàng, và Umami có thể dừng vì lỗi kết nối (bài sau thử).
+- `depends_on` với `condition: service_healthy`: Umami chỉ được khởi động khi `db` đã **healthy**. Chỉ ghi `depends_on: [db]` thì Compose chỉ chờ container `db` **bắt đầu chạy**, lúc Postgres chưa sẵn sàng, và Umami có thể dừng vì lỗi kết nối ([bài sau](03-debugging.md#lỗi-3-database-chưa-sẵn-sàng) thử).
 - `start_period: 20s`: trong 20 giây đầu, lần kiểm tra thất bại chưa tính, vì Umami cần thời gian chuẩn bị database lần đầu.
 
 ## 4. Chạy
@@ -176,7 +176,7 @@ Build lại web (bước 4):
 docker compose up -d --build --wait
 ```
 
-**Mã theo dõi này cũng lên GitHub Pages.** Dòng `<script>` nằm trong `index.html`, nên lần push tới workflow Pages ở chương 2 deploy nó lên trang công khai luôn. Cứ để nguyên, không cần xóa:
+**Mã theo dõi này cũng lên GitHub Pages.** Dòng `<script>` nằm trong `index.html`, nên lần push tới workflow Pages ở [chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md) deploy nó lên trang công khai luôn. Cứ để nguyên, không cần xóa:
 
 - Lượt xem **chỉ được đếm khi bạn mở <http://localhost:8080> trên máy mình, lúc Umami đang chạy**. Ảnh chụp trang thống kê trên máy là đủ cho dự án cuối.
 - Người khác mở trang Pages thì trình duyệt của họ tìm `localhost:3000` trên **chính máy họ**, nơi không có Umami. Script tải lỗi (chỉ thấy trong tab Console của DevTools), trang vẫn hiện bình thường, và không có lượt xem nào được đếm.

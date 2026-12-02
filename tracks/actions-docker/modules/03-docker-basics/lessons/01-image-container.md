@@ -53,7 +53,7 @@ Windows và macOS không có nhân Linux, nên **Docker Desktop** chạy một m
 
 ## Cài đặt
 
-Làm theo tab **Cài đặt** của track: cài Docker Desktop, bật WSL2 trên Windows, rồi chạy:
+Làm theo tab [Chuẩn bị máy](../../../docs/setup.md) của track: cài Docker Desktop, bật WSL2 trên Windows, rồi chạy:
 
 ```bash
 docker run hello-world
@@ -61,7 +61,7 @@ docker run hello-world
 
 Thấy dòng `Hello from Docker!` là xong. Lệnh này vừa làm đủ cả vòng: tìm image `hello-world` trên máy, không có thì **pull** từ Docker Hub, tạo container, chạy, in lời chào, rồi container dừng.
 
-Máy yếu hoặc không cài được? Tab **Cài đặt** có cách dùng GitHub Codespaces trên trình duyệt.
+Máy yếu hoặc không cài được? Tab [Chuẩn bị máy](../../../docs/setup.md#5-máy-yếu-hoặc-không-cài-được) có cách dùng GitHub Codespaces trên trình duyệt.
 
 ## Tóm tắt
 

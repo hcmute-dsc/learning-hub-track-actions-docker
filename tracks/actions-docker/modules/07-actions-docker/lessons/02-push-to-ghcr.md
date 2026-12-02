@@ -103,7 +103,7 @@ jobs:
 
 **Đăng nhập bằng `GITHUB_TOKEN`.** Mỗi lần chạy workflow, GitHub tự tạo một token tạm tên `GITHUB_TOKEN`, hết hạn khi job xong. Bạn **không** cần tạo Personal Access Token hay thêm secret nào. Token chỉ có các quyền ghi trong `permissions`; job `push-image` xin thêm `packages: write` để được ghi lên GHCR. Job `test` không cần quyền đó nên không xin.
 
-**`needs: test` và `if: github.event_name == 'push'`.** Chỉ push image khi stack đã qua kiểm tra, và chỉ khi có push lên `main` hoặc tag `v*`. Pull request chỉ chạy `test`. Bài sau giải thích vì sao PR không được push.
+**`needs: test` và `if: github.event_name == 'push'`.** Chỉ push image khi stack đã qua kiểm tra, và chỉ khi có push lên `main` hoặc tag `v*`. Pull request chỉ chạy `test`. [Bài sau](03-workflow-security.md#3-pull-request-từ-fork) giải thích vì sao PR không được push.
 
 **`docker/metadata-action`** tính tên và tag cho image:
 
@@ -115,9 +115,9 @@ jobs:
 
 Tên image là `ghcr.io/<chủ-repo>/<tên-repo>`, ví dụ `ghcr.io/an/portfolio`. GHCR chỉ nhận chữ thường; action tự đổi tên repo sang chữ thường. Nó cũng gắn label `org.opencontainers.image.source` trỏ về repo, nhờ đó GHCR nối package với repo của bạn.
 
-**`docker/build-push-action`** build từ `Dockerfile` (giống `docker build`) rồi push. `setup-buildx-action` chuẩn bị bộ build cần cho tuỳ chọn cache. `cache-from`/`cache-to: type=gha` lưu layer vào cache của GitHub Actions, nên lần build sau nhanh hơn, đúng cái cache bạn học ở chương 4.
+**`docker/build-push-action`** build từ `Dockerfile` (giống `docker build`) rồi push. `setup-buildx-action` chuẩn bị bộ build cần cho tuỳ chọn cache. `cache-from`/`cache-to: type=gha` lưu layer vào cache của GitHub Actions, nên lần build sau nhanh hơn, đúng cái cache bạn học ở [chương 4](../../04-dockerfile/lessons/02-layers-cache-tags.md#cache).
 
-**Phiên bản action.** Mọi action đều ghi phiên bản (`@v4`, `@v7`). Bài sau nói thêm về cách ghim chặt hơn.
+**Phiên bản action.** Mọi action đều ghi phiên bản (`@v4`, `@v7`). [Bài sau](03-workflow-security.md#6-ghim-phiên-bản-action) nói thêm về cách ghim chặt hơn.
 
 ## Phát hành một phiên bản
 

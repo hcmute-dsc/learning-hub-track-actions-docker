@@ -14,7 +14,7 @@ authors: [github:TienNHM]
 
 # Named volume: dữ liệu sống sót khi xóa container
 
-Portfolio là trang tĩnh, xóa container rồi chạy lại vẫn y nguyên vì mọi thứ nằm trong image. Database thì khác: dữ liệu sinh ra **trong lúc chạy**. Chương 6 dùng Postgres để lưu số liệu truy cập của Umami; mất dữ liệu mỗi lần tạo lại container là không được.
+Portfolio là trang tĩnh, xóa container rồi chạy lại vẫn y nguyên vì mọi thứ nằm trong image. Database thì khác: dữ liệu sinh ra **trong lúc chạy**. [Chương 6](../../06-compose/lessons/02-umami-postgres.md) dùng Postgres để lưu số liệu truy cập của Umami; mất dữ liệu mỗi lần tạo lại container là không được.
 
 ## Thử: không có volume
 
@@ -88,7 +88,7 @@ docker volume rm pgdata     # xóa (container dùng nó phải xóa trước)
 
 `docker volume rm` xóa **vĩnh viễn** dữ liệu. Với database thật, sao lưu trước (ví dụ `pg_dump`).
 
-Mật khẩu chỉ được đặt **lần đầu** Postgres khởi tạo volume. Đổi `POSTGRES_PASSWORD` sau đó không đổi mật khẩu trong volume cũ; đây là lỗi hay gặp ở chương 6.
+Mật khẩu chỉ được đặt **lần đầu** Postgres khởi tạo volume. Đổi `POSTGRES_PASSWORD` sau đó không đổi mật khẩu trong volume cũ; đây là lỗi hay gặp ở [chương 6](../../06-compose/lessons/03-debugging.md#lỗi-4-đổi-mật-khẩu-khi-volume-đã-có).
 
 ## Bind mount: khi nào dùng?
 
@@ -100,4 +100,4 @@ Mật khẩu chỉ được đặt **lần đầu** Postgres khởi tạo volume
 - `-v tên-volume:/thư-mục` giữ dữ liệu ngoài container; Postgres 18 dùng `/var/lib/postgresql`.
 - Mật khẩu Postgres chỉ được đặt lần đầu tạo volume.
 
-Chưa dọn vội: bài sau dùng tiếp container `db`.
+Chưa dọn vội: [bài sau](02-networks.md) dùng tiếp container `db`.

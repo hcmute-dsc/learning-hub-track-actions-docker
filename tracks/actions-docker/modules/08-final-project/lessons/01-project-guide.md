@@ -108,11 +108,11 @@ Rồi đi qua danh sách:
 - [ ] Package GHCR public, `docker pull` về chạy được khi chưa đăng nhập.
 - [ ] `git log --all --oneline -- .env` không in gì (chưa từng commit `.env`).
 - [ ] Đã chạy actionlint trên máy, không báo lỗi.
-- [ ] Đi qua "Danh sách tự kiểm tra" ở bài "Workflow an toàn".
+- [ ] Đi qua ["Danh sách tự kiểm tra"](../../07-actions-docker/lessons/03-workflow-security.md#danh-sách-tự-kiểm-tra) ở bài "Workflow an toàn".
 
 ## Nộp bài và review
 
-Nộp link repo ở bài tập bên dưới. Mentor sẽ clone, chạy theo README, xem các lần chạy workflow và chấm theo rubric. Nhận xét có ít nhất một điểm bạn làm tốt và một điểm nên sửa; sửa xong thì nộp lại.
+Nộp link repo ở [bài tập](../exercises/final-project/statement.md) bên dưới. Mentor sẽ clone, chạy theo README, xem các lần chạy workflow và chấm theo rubric. Nhận xét có ít nhất một điểm bạn làm tốt và một điểm nên sửa; sửa xong thì nộp lại.
 
 ## Làm thêm nếu còn sức
 

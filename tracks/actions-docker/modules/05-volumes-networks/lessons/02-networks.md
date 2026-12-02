@@ -14,7 +14,7 @@ authors: [github:TienNHM]
 
 # Network: container gọi nhau bằng tên
 
-Chương 6, Umami (một container) cần nói chuyện với Postgres (container khác). Nó tìm Postgres bằng cách nào?
+[Chương 6](../../06-compose/lessons/02-umami-postgres.md), Umami (một container) cần nói chuyện với Postgres (container khác). Nó tìm Postgres bằng cách nào?
 
 ## Network riêng
 
@@ -39,7 +39,7 @@ docker run --rm --network lab -e PGPASSWORD=matkhau postgres:18-alpine psql -h d
 (1 row)
 ```
 
-`-h db`: tên container chính là tên máy. Bảng `notes` từ bài trước vẫn còn nhờ volume.
+`-h db`: tên container chính là tên máy. Bảng `notes` từ [bài trước](01-volumes.md) vẫn còn nhờ volume.
 
 Thử từ một container **không** ở network `lab`:
 
@@ -84,7 +84,7 @@ docker volume rm pgdata
 
 ## Sắp tới: Compose làm hết việc này
 
-Gõ tay `network create`, `volume create`, nhiều `-e`, đúng thứ tự… rất dễ sai. Chương 6 viết tất cả vào **một file** `compose.yaml`; Docker Compose tự tạo network chung cho mọi service, và tên service chính là tên máy.
+Gõ tay `network create`, `volume create`, nhiều `-e`, đúng thứ tự… rất dễ sai. [Chương 6](../../06-compose/lessons/01-compose-basics.md) viết tất cả vào **một file** `compose.yaml`; Docker Compose tự tạo network chung cho mọi service, và tên service chính là tên máy.
 
 ## Tóm tắt
 

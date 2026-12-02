@@ -1,8 +1,8 @@
-Chương 1–2 chỉ cần Git, một trình soạn thảo và tài khoản GitHub (bạn đã có từ track Git/GitHub). Từ chương 3 cần **Docker**. Cài một lần, **trước khi học chương 3**: mất khoảng 30–60 phút, lâu nhất là lần đầu trên Windows.
+Chương 1–2 chỉ cần Git, một trình soạn thảo và tài khoản GitHub (bạn đã có từ track Git/GitHub). Từ [chương 3](../modules/03-docker-basics/lessons/01-image-container.md) cần **Docker**. Cài một lần, **trước khi học chương 3**: mất khoảng 30–60 phút, lâu nhất là lần đầu trên Windows.
 
 ## 1. Kiểm tra máy
 
-- **RAM:** nên có 8 GB trở lên. Máy 4 GB vẫn chạy được nhưng chậm khi chạy đủ portfolio + Umami + Postgres ở chương 6; xem mục 5 nếu máy yếu.
+- **RAM:** nên có 8 GB trở lên. Máy 4 GB vẫn chạy được nhưng chậm khi chạy đủ portfolio + Umami + Postgres ở [chương 6](../modules/06-compose/lessons/02-umami-postgres.md); xem [mục 5](#5-máy-yếu-hoặc-không-cài-được) nếu máy yếu.
 - **Ổ đĩa:** còn trống ít nhất 10 GB.
 - **Windows:** Windows 10 bản 22H2 trở lên, hoặc Windows 11, 64-bit.
 
@@ -52,7 +52,7 @@ docker compose version
 docker run hello-world
 ```
 
-Thấy phiên bản Docker, phiên bản Compose (v2 trở lên) và dòng **`Hello from Docker!`** là xong. Chụp màn hình kết quả `hello-world`, gửi vào kênh Discord của track hoặc nhắn riêng cho mentor (bài tập "Cài Docker và chạy hello-world").
+Thấy phiên bản Docker, phiên bản Compose (v2 trở lên) và dòng **`Hello from Docker!`** là xong. Chụp màn hình kết quả `hello-world`, gửi vào kênh Discord của track hoặc nhắn riêng cho mentor (bài tập ["Cài Docker và chạy hello-world"](../modules/03-docker-basics/exercises/docker-hello/statement.md)).
 
 ## 4. Chip Apple Silicon (arm64)
 
@@ -79,13 +79,13 @@ Chạy `wsl --shutdown` rồi mở lại Docker Desktop để áp dụng.
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `Virtualization support not detected` hoặc Docker Desktop không khởi động | Bật ảo hóa trong BIOS (mục 2, bước 1) |
+| `Virtualization support not detected` hoặc Docker Desktop không khởi động | Bật ảo hóa trong BIOS ([mục 2, bước 1](#windows)) |
 | `WSL 2 installation is incomplete` hoặc `WSL update failed` | PowerShell admin: `wsl --update`, rồi khởi động lại máy |
 | `Cannot connect to the Docker daemon` / `error during connect` | Docker Desktop chưa chạy. Mở nó và chờ **Engine running**. Ubuntu: `sudo systemctl start docker`. |
-| `permission denied while trying to connect to the Docker daemon socket` (Ubuntu) | Chưa vào nhóm `docker`: chạy `usermod` ở mục 2 rồi đăng nhập lại |
+| `permission denied while trying to connect to the Docker daemon socket` (Ubuntu) | Chưa vào nhóm `docker`: chạy `usermod` ở [mục 2](#ubuntu) rồi đăng nhập lại |
 | `Bind for 0.0.0.0:8080 failed: port is already allocated` | Cổng 8080 đang bị dùng. `docker ps` tìm container đang giữ cổng và `docker rm -f <tên>`. Không phải container thì tìm chương trình đang giữ cổng (xem dưới bảng), hoặc đổi cổng, ví dụ `-p 8081:80`. |
 | `No such file or directory` với đường dẫn lạ như `C:/Program Files/Git/usr/...` | Đang dùng Git Bash. Chuyển sang PowerShell, hoặc thêm `MSYS_NO_PATHCONV=1` ở đầu lệnh. |
-| `not found` hoặc `illegal option -` khi chạy file `.sh` trong container | File có xuống dòng kiểu Windows (CRLF). Xem mục 7. |
+| `not found` hoặc `illegal option -` khi chạy file `.sh` trong container | File có xuống dòng kiểu Windows (CRLF). Xem [mục 7](#7-xuống-dòng-crlf-trên-windows). |
 
 Tìm chương trình đang giữ cổng 8080:
 
@@ -99,7 +99,7 @@ lsof -i :8080
 
 ## 7. Xuống dòng CRLF trên Windows
 
-Windows kết thúc dòng bằng hai ký tự `\r\n` (CRLF), Linux chỉ dùng `\n` (LF). Git for Windows thường tự đổi file sang CRLF khi checkout. File `.html`, `.yml`, `.env` không sao, nhưng **script shell** (`.sh`) chép vào container Linux sẽ hỏng với các lỗi ở bảng trên.
+Windows kết thúc dòng bằng hai ký tự `\r\n` (CRLF), Linux chỉ dùng `\n` (LF). Git for Windows thường tự đổi file sang CRLF khi checkout. File `.html`, `.yml`, `.env` không sao, nhưng **script shell** (`.sh`) chép vào container Linux sẽ hỏng với các lỗi ở [bảng trên](#6-khi-bị-lỗi).
 
 Cách chắc chắn nhất: thêm file `.gitattributes` vào repo để Git luôn giữ LF:
 
@@ -116,7 +116,7 @@ git commit -m "Dùng xuống dòng LF"
 
 Trong VS Code, góc dưới bên phải hiện `CRLF` hay `LF`; bấm vào để đổi cho từng file.
 
-Vẫn chưa được? Hỏi theo mục "Hỏi ở đâu" bên dưới, kèm ảnh chụp lỗi và kết quả `docker --version`.
+Vẫn chưa được? Hỏi theo mục ["Hỏi ở đâu"](#8-hỏi-ở-đâu) bên dưới, kèm ảnh chụp lỗi và kết quả `docker --version`.
 
 ## 8. Hỏi ở đâu
 

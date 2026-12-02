@@ -11,8 +11,8 @@
 
 - [Docker docs: Get started](https://docs.docker.com/get-started/): tài liệu nhập môn chính thức.
 - [Dockerfile reference](https://docs.docker.com/reference/dockerfile/): mọi lệnh trong Dockerfile.
-- [Docker build cache](https://docs.docker.com/build/cache/): layer và cache, giải thích kỹ hơn chương 4.
-- [Volumes](https://docs.docker.com/engine/storage/volumes/) và [Networking](https://docs.docker.com/engine/network/): chương 5.
+- [Docker build cache](https://docs.docker.com/build/cache/): layer và cache, giải thích kỹ hơn [chương 4](../modules/04-dockerfile/lessons/02-layers-cache-tags.md).
+- [Volumes](https://docs.docker.com/engine/storage/volumes/) và [Networking](https://docs.docker.com/engine/network/): [chương 5](../modules/05-volumes-networks/lessons/01-volumes.md).
 - [Compose file reference](https://docs.docker.com/reference/compose-file/): mọi khoá trong `compose.yaml`.
 - Trang image chính thức trên Docker Hub: [nginx](https://hub.docker.com/_/nginx), [postgres](https://hub.docker.com/_/postgres) (biến môi trường, thư mục dữ liệu).
 

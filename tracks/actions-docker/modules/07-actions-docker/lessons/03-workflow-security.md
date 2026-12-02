@@ -16,7 +16,7 @@ authors: [github:TienNHM]
 
 # Workflow an toàn
 
-Workflow chạy code với quyền ghi lên repo, lên GHCR, lên GitHub Pages. Kẻ xấu chiếm được workflow là chiếm được những quyền đó. Bài này gom các quy tắc bạn đã dùng trong chương 2 và 7, và giải thích vì sao.
+Workflow chạy code với quyền ghi lên repo, lên GHCR, lên GitHub Pages. Kẻ xấu chiếm được workflow là chiếm được những quyền đó. Bài này gom các quy tắc bạn đã dùng trong [chương 2](../../02-deploy-pages/lessons/01-pages-workflow.md) và [chương 7](01-test-compose-in-ci.md), và giải thích vì sao.
 
 ## 1. Permissions tối thiểu
 
@@ -58,7 +58,7 @@ Quy tắc:
 
 - Đưa secret vào step qua `env:`, lệnh chỉ đọc biến (như chương 5 track Discord). Không bao giờ `echo` secret, kể cả "để kiểm tra".
 - Không bật `set -x` ở step có secret: nó in từng lệnh kèm giá trị biến.
-- Ở chương 7, `GITHUB_TOKEN` chỉ được truyền vào `docker/login-action`, không đi qua lệnh shell nào.
+- Ở [chương 7](02-push-to-ghcr.md), `GITHUB_TOKEN` chỉ được truyền vào `docker/login-action`, không đi qua lệnh shell nào.
 - Lỡ lộ thì coi như mất: thu hồi và tạo secret mới, xóa log không giải quyết được (người khác có thể đã đọc).
 
 ## 3. Pull request từ fork
@@ -111,7 +111,7 @@ Tiêu đề PR, tên nhánh, nội dung issue là chữ do **người khác** g�
         run: echo "PR: $PR_TITLE"
 ```
 
-Biểu thức như `${{ github.repository }}`, `${{ github.sha }}` do GitHub đặt, không ai sửa được, nên dùng thẳng trong `run` như chương 1 là an toàn.
+Biểu thức như `${{ github.repository }}`, `${{ github.sha }}` do GitHub đặt, không ai sửa được, nên dùng thẳng trong `run` như [chương 1](../../01-actions-basics/lessons/01-first-workflow.md) là an toàn.
 
 ## 6. Ghim phiên bản action
 

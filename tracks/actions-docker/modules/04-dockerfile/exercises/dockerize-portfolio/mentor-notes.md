@@ -8,7 +8,7 @@
 ## Lỗi hay gặp
 
 - File tên `Dockerfile.txt` do Windows ẩn đuôi file.
-- Link CSS bắt đầu bằng `/` chạy đúng ở localhost nhưng hỏng trên GitHub Pages (chương 2). Nhắc nếu thấy.
+- Link CSS bắt đầu bằng `/` chạy đúng ở localhost nhưng hỏng trên GitHub Pages ([chương 2](../../../02-deploy-pages/lessons/01-pages-workflow.md)). Nhắc nếu thấy.
 - Có `CMD` hoặc `RUN nginx` thừa làm container thoát ngay. Gợi ý xem `docker logs`.
 
 ## Góp ý nên tránh

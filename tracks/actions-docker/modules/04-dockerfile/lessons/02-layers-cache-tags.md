@@ -77,7 +77,7 @@ portfolio    latest    1d33cef8f57c   10 seconds ago   93.5MB
 | `sha-1a2b3c4` | Đúng một commit, dễ truy ngược |
 | `latest` | Bản mới nhất; tiện nhưng không cho biết là bản nào |
 
-Chương 7 để GitHub Actions tự gắn các tag `main`, `sha-…` và phiên bản khi build.
+[Chương 7](../../07-actions-docker/lessons/02-push-to-ghcr.md) để GitHub Actions tự gắn các tag `main`, `sha-…` và phiên bản khi build.
 
 Dọn image cũ: `docker image prune` xóa các image không còn tên (thường sinh ra sau nhiều lần build lại).
 

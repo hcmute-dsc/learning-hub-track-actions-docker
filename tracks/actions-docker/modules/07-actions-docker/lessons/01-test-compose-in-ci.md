@@ -16,7 +16,7 @@ authors: [github:TienNHM]
 
 # Chạy cả stack trong CI
 
-Ở chương 6, bạn tự gõ `docker compose up -d --wait` rồi mở trình duyệt để xem mọi thứ có chạy không. Giờ để GitHub Actions làm việc đó **mỗi lần push và mỗi pull request**: ai sửa `compose.yaml` hay `Dockerfile` làm hỏng stack là biết ngay.
+Ở [chương 6](../../06-compose/lessons/02-umami-postgres.md), bạn tự gõ `docker compose up -d --wait` rồi mở trình duyệt để xem mọi thứ có chạy không. Giờ để GitHub Actions làm việc đó **mỗi lần push và mỗi pull request**: ai sửa `compose.yaml` hay `Dockerfile` làm hỏng stack là biết ngay.
 
 Runner `ubuntu-latest` có sẵn Docker và Docker Compose, không cần cài gì.
 
@@ -65,7 +65,7 @@ jobs:
 
 **`.env` trong CI.** `.env` không có trong repo (đúng như vậy). CI chép `.env.example` thành `.env`: mật khẩu mẫu là đủ, vì database này chỉ sống vài phút trên runner rồi bị xóa. Nhờ vậy CI còn kiểm tra luôn rằng `.env.example` đủ biến.
 
-**`up -d --build --wait`.** Build image portfolio từ `Dockerfile`, chạy cả ba service, và **chờ tới khi mọi healthcheck xanh**. Service nào không healthy, hoặc thoát, thì lệnh trả exit code khác 0 và step đỏ. Đây là lý do chương 6 viết healthcheck cho cả ba service.
+**`up -d --build --wait`.** Build image portfolio từ `Dockerfile`, chạy cả ba service, và **chờ tới khi mọi healthcheck xanh**. Service nào không healthy, hoặc thoát, thì lệnh trả exit code khác 0 và step đỏ. Đây là lý do [chương 6](../../06-compose/lessons/02-umami-postgres.md) viết healthcheck cho cả ba service.
 
 **`curl -fsS`:**
 
@@ -81,7 +81,7 @@ jobs:
 
 ## Thử làm hỏng
 
-Mở pull request đổi cổng Umami thành `"3000:3001"` (Lỗi 1 ở chương 6). `up --wait` vẫn xanh vì healthcheck chạy bên trong container, nhưng step **Kiểm tra** đỏ:
+Mở pull request đổi cổng Umami thành `"3000:3001"` ([Lỗi 1 ở chương 6](../../06-compose/lessons/03-debugging.md#lỗi-1-sai-cổng)). `up --wait` vẫn xanh vì healthcheck chạy bên trong container, nhưng step **Kiểm tra** đỏ:
 
 ```text
 curl: (52) Empty reply from server
