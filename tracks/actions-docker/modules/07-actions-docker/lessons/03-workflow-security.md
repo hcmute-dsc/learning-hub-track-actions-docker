@@ -154,5 +154,5 @@ updates:
 
 Pipeline của bạn đã build, kiểm tra và đẩy image lên GHCR. Muốn làm image tốt hơn nữa thì học track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):
 
-- chương 2 "Image nhỏ và an toàn": multi-stage cho app front-end, chạy không phải root, quét lỗ hổng bằng Trivy;
-- chương 4 "Phát hành image": ghim digest, build một image cho cả máy Intel/AMD lẫn ARM.
+- chương 2 "Tối ưu và bảo mật image": multi-stage cho app front-end, chạy không phải root, quét lỗ hổng bằng Trivy;
+- chương 4 "Phát hành và phân phối image": ghim digest, build một image cho cả máy Intel/AMD lẫn ARM.
