@@ -10,6 +10,7 @@ objectives:
   - "Gắn mã theo dõi Umami vào portfolio và xem lượt truy cập"
 prerequisites:
   - actions-docker/compose/compose-basics
+terms: [.env, .env.example, env_file, healthcheck, healthy, depends_on, pg_isready]
 authors: [github:TienNHM]
 ---
 
@@ -35,7 +36,17 @@ APP_SECRET=chuoi-ngau-nhien-dai
 ```
 
 - `POSTGRES_PASSWORD`: mật khẩu database, dùng cho cả Postgres và Umami.
-- `APP_SECRET`: chuỗi bí mật Umami dùng để ký phiên đăng nhập. Tạo một chuỗi ngẫu nhiên, ví dụ bằng `openssl rand -hex 32`.
+- `APP_SECRET`: chuỗi bí mật Umami dùng để ký phiên đăng nhập. Tạo một chuỗi ngẫu nhiên bằng lệnh bên dưới, rồi dán kết quả vào sau `APP_SECRET=`.
+
+```powershell os=windows
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); -join ($b | ForEach-Object { $_.ToString('x2') })
+```
+
+```bash os=macos,linux
+openssl rand -hex 32
+```
+
+Cả hai lệnh làm cùng một việc: lấy 32 byte ngẫu nhiên đủ an toàn cho mật khẩu, rồi in ra dạng **hex** (mỗi byte thành 2 ký tự `0`–`9`, `a`–`f`), tổng cộng 64 ký tự. Mỗi lần chạy ra một chuỗi khác.
 
 **Không commit `.env`.** Thêm vào `.gitignore`:
 
@@ -51,7 +62,7 @@ POSTGRES_PASSWORD=doi-mat-khau-nay
 APP_SECRET=chuoi-ngau-nhien-dai
 ```
 
-Trước khi commit, kiểm tra bằng `git status`: không được thấy `.env` trong danh sách. Lỡ commit mật khẩu thật thì đổi mật khẩu đó; xem thêm chương 5 track [Tự động hoá với Discord](https://learn.hcmute-dsc.io.vn/tracks/discord-webhook-automation).
+Trước khi commit, kiểm tra bằng `git status`: không được thấy `.env` trong danh sách. Lỡ commit mật khẩu thật thì đổi mật khẩu đó; xem thêm chương 5 track [Tự động hoá với Discord](/tracks/discord-webhook-automation).
 
 ## 2. compose.yaml
 
@@ -165,7 +176,12 @@ Build lại web (bước 4):
 docker compose up -d --build --wait
 ```
 
-Mã theo dõi trỏ tới `localhost:3000`, nên chỉ đếm được khi bạn xem trên chính máy mình. Đưa Umami lên một máy chủ thật nằm ngoài phạm vi track này; dự án cuối chỉ cần chạy được trên máy.
+**Mã theo dõi này cũng lên GitHub Pages.** Dòng `<script>` nằm trong `index.html`, nên lần push tới workflow Pages ở chương 2 deploy nó lên trang công khai luôn. Cứ để nguyên, không cần xóa:
+
+- Lượt xem **chỉ được đếm khi bạn mở <http://localhost:8080> trên máy mình, lúc Umami đang chạy**. Ảnh chụp trang thống kê trên máy là đủ cho dự án cuối.
+- Người khác mở trang Pages thì trình duyệt của họ tìm `localhost:3000` trên **chính máy họ**, nơi không có Umami. Script tải lỗi (chỉ thấy trong tab Console của DevTools), trang vẫn hiện bình thường, và không có lượt xem nào được đếm.
+
+Muốn đếm lượt xem trên trang Pages thì Umami phải chạy trên một máy chủ có địa chỉ công khai. Việc đó nằm ngoài phạm vi track này.
 
 ## 6. Dừng và dữ liệu
 

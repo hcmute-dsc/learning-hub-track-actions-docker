@@ -29,4 +29,4 @@
 
 ## Track liên quan
 
-- [Tự động hoá với Discord](https://learn.hcmute-dsc.io.vn/tracks/discord-webhook-automation): GitHub Secrets (chương 5) và workflow chạy theo lịch (chương 6).
+- [Tự động hoá với Discord](/tracks/discord-webhook-automation): GitHub Secrets (chương 5) và workflow chạy theo lịch (chương 6).

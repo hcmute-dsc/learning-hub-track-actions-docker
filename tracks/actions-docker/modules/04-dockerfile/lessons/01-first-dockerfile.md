@@ -9,6 +9,7 @@ objectives:
   - "Dùng .dockerignore để không đưa file thừa và file bí mật vào image"
 prerequisites:
   - actions-docker/docker-basics/docker-commands
+terms: [Dockerfile, build, FROM, COPY, EXPOSE, build context, .dockerignore]
 authors: [github:TienNHM]
 ---
 

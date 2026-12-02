@@ -9,6 +9,7 @@ objectives:
   - "Tự kiểm tra repo trước khi nộp"
 prerequisites:
   - actions-docker/actions-docker/workflow-security
+terms: [badge, pipeline, rubric]
 authors: [github:TienNHM]
 ---
 

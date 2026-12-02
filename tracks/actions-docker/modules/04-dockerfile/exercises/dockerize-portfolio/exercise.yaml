@@ -3,7 +3,7 @@ slug: dockerize-portfolio
 title: "Đóng gói portfolio bằng Docker"
 type: project
 difficulty: medium
-lesson: first-dockerfile
+lesson: layers-cache-tags
 estimatedMinutes: 60
 requiresReview: true
 prerequisites:

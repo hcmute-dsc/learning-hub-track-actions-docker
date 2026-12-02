@@ -9,6 +9,7 @@ objectives:
   - "Đặt tag phiên bản cho image"
 prerequisites:
   - actions-docker/dockerfile/first-dockerfile
+terms: [layer, cache, tag, latest, RUN, prune]
 authors: [github:TienNHM]
 ---
 

@@ -9,6 +9,7 @@ objectives:
 prerequisites:
   - actions-docker/dockerfile/first-dockerfile
   - actions-docker/volumes-networks/networks
+terms: [Compose, compose.yaml, service, up, down]
 authors: [github:TienNHM]
 ---
 

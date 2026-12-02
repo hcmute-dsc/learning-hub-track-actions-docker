@@ -5,7 +5,7 @@ Hoàn thiện repo portfolio của bạn với pipeline đầy đủ, theo bài 
 - **Pages:** `pages.yml` kiểm tra link hỏng bằng lychee, rồi đóng gói (job `build`) và deploy (job `deploy`, `needs: build`) lên GitHub Pages khi push lên `main`; trên pull request chỉ kiểm tra.
 - **Docker:** `Dockerfile` dùng image nền có tag cụ thể; `.dockerignore` bỏ `.git` và `.env`.
 - **Compose:** `compose.yaml` chạy portfolio, Umami và Postgres; có healthcheck cho cả ba và `depends_on` với `condition: service_healthy`; named volume cho Postgres; `.env` ngoài Git, có `.env.example`. Portfolio có gắn mã theo dõi Umami.
-- **CI:** `docker.yml` test cả stack (`up --wait` + `curl -f`) trên push và pull request, push image lên GHCR (public) chỉ khi push lên `main`.
+- **CI:** `docker.yml` test cả stack (`up --wait` + `curl -f`) trên push và pull request, push image lên GHCR (public) chỉ khi push lên `main` hoặc push tag `v*` (như bài "Build và push image lên GHCR"); pull request chỉ chạy test.
 - **An toàn:** `permissions` tối thiểu, không `pull_request_target`, không in secret, mọi action và image ghi phiên bản.
 - **README:** link Pages, hai badge, cách chạy trên máy (kể cả tạo `.env`), cách chạy image từ GHCR, mô tả pipeline.
 

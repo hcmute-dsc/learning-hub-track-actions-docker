@@ -3,7 +3,7 @@ slug: actions-quiz
 title: "Kiểm tra: GitHub Actions cơ bản"
 type: quiz
 difficulty: easy
-lesson: first-workflow
+lesson: read-the-log
 estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:

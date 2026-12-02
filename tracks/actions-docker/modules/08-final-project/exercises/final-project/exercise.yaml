@@ -18,7 +18,7 @@ spec:
       weight: 1
     - criterion: "Compose: clone mới, tạo .env từ .env.example, up -d --wait là 3 service healthy; volume cho Postgres; Umami đếm được lượt xem"
       weight: 3
-    - criterion: "CI: docker.yml test stack trên push và PR, push image GHCR (public) chỉ khi push lên main"
+    - criterion: "CI: docker.yml test stack trên push và PR, push image GHCR (public) chỉ khi push lên main hoặc tag v*, không push trên PR"
       weight: 3
     - criterion: "An toàn: permissions tối thiểu, không pull_request_target, không in secret, .env chưa từng bị commit"
       weight: 2

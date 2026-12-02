@@ -7,6 +7,7 @@ objectives:
   - "Giải thích Docker giải quyết vấn đề gì"
   - "Phân biệt image, container và registry"
   - "Cài Docker Desktop và chạy được hello-world"
+terms: [Docker, image, container, registry, Docker Hub, kernel, Docker Desktop]
 authors: [github:TienNHM]
 ---
 

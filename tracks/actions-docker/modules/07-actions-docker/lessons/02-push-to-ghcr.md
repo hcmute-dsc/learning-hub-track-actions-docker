@@ -9,6 +9,7 @@ objectives:
   - "Kéo image từ GHCR về chạy trên máy"
 prerequisites:
   - actions-docker/actions-docker/test-compose-in-ci
+terms: [GHCR, GITHUB_TOKEN, metadata-action, buildx, type=gha, org.opencontainers.image.source, visibility]
 authors: [github:TienNHM]
 ---
 

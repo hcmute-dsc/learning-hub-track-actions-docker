@@ -6,6 +6,7 @@ estimatedMinutes: 30
 objectives:
   - "Giải thích được workflow, event, job, step và runner"
   - "Viết một workflow chạy mỗi lần push và xem kết quả trong tab Actions"
+terms: [GitHub Actions, workflow, event, job, step, runner, YAML]
 authors: [github:TienNHM]
 ---
 
