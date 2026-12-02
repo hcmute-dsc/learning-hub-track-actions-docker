@@ -89,12 +89,12 @@ Chạy `wsl --shutdown` rồi mở lại Docker Desktop để áp dụng.
 
 Tìm chương trình đang giữ cổng 8080:
 
-```powershell
+```powershell os=windows
 netstat -ano | findstr :8080
 ```
 
-```bash
-lsof -i :8080     # macOS, Linux
+```bash os=macos,linux
+lsof -i :8080
 ```
 
 ## 7. Xuống dòng CRLF trên Windows
