@@ -19,6 +19,8 @@ outcomes:
 maintainers: [github:TienNHM]
 license: CC-BY-SA-4.0
 position: 300
+# Archive 3/12/2026 (learning-hub-content#66): trùng với các track github-actions-basics, docker-basics, quá dài cho một học kỳ ngắn.
+status: archived
 modules:
   - 01-actions-basics
   - 02-deploy-pages

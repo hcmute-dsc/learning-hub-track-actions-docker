@@ -1,5 +1,7 @@
 # GitHub Actions và Docker: từ portfolio đến pipeline
 
+> **Đã archive (3/12/2026, [learning-hub-content#66](https://github.com/hcmute-dsc/learning-hub-content/issues/66)).** Track không còn trên Learning Hub. Nội dung đã được viết lại trong các track [GitHub Actions cơ bản](https://github.com/hcmute-dsc/learning-hub-track-github-actions-basics), [Docker và Compose cơ bản](https://github.com/hcmute-dsc/learning-hub-track-docker-basics) và [Docker nâng cao](https://github.com/hcmute-dsc/learning-hub-track-docker-intermediate). Repo giữ lại để tham khảo, không nhận thêm thay đổi nội dung.
+
 Repo nội dung của **một track** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn). Mỗi track một repo `hcmute-dsc/learning-hub-track-<slug>`, cùng tạo từ template [`learning-hub-track-template`](https://github.com/hcmute-dsc/learning-hub-track-template) ([ADR-10](https://github.com/hcmute-dsc/learning-hub-docs/blob/main/docs/product/DECISIONS.md#adr-10--mỗi-track-một-repo-learning-hub-content-thành-registry)).
 
 ## Track này dạy gì
